@@ -1,0 +1,31 @@
+* MVP Planning and Progress
+
+** Planning Phase
+- [X] Review context.org problem statement and constraints
+- [X] Define backend architecture and API specifications
+- [X] Define SQLite database schema
+- [X] Define Gemini API integration
+- [X] Design frontend views
+
+** Backend Implementation
+- [X] Setup virtual environment and requirements
+- [X] Create database initialization script
+- [X] Implement Gemini service module
+- [X] Implement /vent endpoint
+- [X] Implement /assess endpoint
+- [X] Implement /board endpoints (GET, POST)
+- [X] Implement /stats endpoint
+
+** Frontend Implementation
+- [X] Setup index.html with Tailwind structure
+- [X] Setup app.js state management
+- [X] Implement Vent input view
+- [X] Implement Questionnaire view
+- [X] Implement Reflection view
+- [X] Implement Assessment guidance view
+- [X] Implement Peer Support Board view
+
+** Finalization
+- [X] Add backend Dockerfile
+- [X] Add frontend Dockerfile
+- [X] Create README.org documentation for setup and execution

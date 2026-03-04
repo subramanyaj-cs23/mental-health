@@ -1,0 +1,145 @@
+* Problem Statement
+
+Many students experience stress, anxiety, burnout, and academic pressure, but hesitate to seek formal counseling due to stigma, accessibility issues, or lack of awareness. 
+
+Your challenge is to design a digital micro-support system that provides students with 
+immediate, low-barrier emotional support. 
+
+The solution should: 
+- Be accessible and easy to use 
+- Focus on early support and awareness (not medical diagnosis) 
+- Provide actionable help or guidance
+- Possible solution directions (not limited to): 
+- Anonymous peer-support platform 
+- Mood tracking and reflection tool
+- AI-based journaling assistant 
+- Stress level self-assessment tool 
+- Resource and helpline recommendation engine
+
+The core goal is to reduce the friction between stress and support. 
+
+* Prompt
+You are a senior software architect helping design a hackathon prototype for a student mental-health micro-support platform. Your task is to design the complete technical implementation plan for this application so that a developer can build it directly.
+
+Do NOT provide general advice. Provide a concrete system design including architecture, backend routes, database schema, request/response formats, AI integration flow, and frontend interaction flow.
+
+The system must strictly follow the constraints below.
+
+SYSTEM PURPOSE
+
+The application provides immediate low-barrier emotional support for students experiencing stress, anxiety, academic pressure, or burnout.
+The system does NOT diagnose mental illness. It only provides reflection, guidance, and support resources.
+Students should be able to anonymously express their feelings and receive structured guidance.
+
+TECHNOLOGY STACK
+Frontend:
+Web interface only. All user interaction happens in the browser. No complex frameworks like React. Tailwind is OK.
+
+Backend:
+Python backend server.
+
+AI Layer:
+Google Gemini API is used for:
+- analyzing user vents
+- generating questions
+- evaluating responses
+- determining severity
+- generating guidance
+
+Database:
+SQLite3
+
+No authentication is required. All users are anonymous.
+
+SYSTEM FEATURES
+1. Student Vent Submission
+A student can type a free-text vent describing how they feel.
+Example:
+“I feel overwhelmed with exams and haven't slept properly in days.”
+The vent is sent to the backend.
+The backend sends the vent text to the Gemini API.
+Gemini must analyze the vent and generate:
+- six multiple choice questions
+- each question must contain four options
+- two questions must detect burnout indicators
+- questions must be relevant to the emotional context
+The AI response must also include an initial emotional classification.
+
+2. Question Interface
+The frontend displays the six questions with four options each.
+The student selects answers for all six questions.
+
+3. Follow-Up Reflection
+After the six MCQs, the student is asked one open-ended question:
+“What do you think is the main reason you are feeling this way?”
+The student provides a short text answer.
+
+4. Final AI Assessment
+The backend sends the following data to Gemini:
+- original vent text
+- answers to the six questions
+- follow-up explanation
+
+Gemini must analyze this data and return:
+- severity level (low / medium / high)
+- burnout likelihood (low / medium / high)
+- emotional category (academic stress, loneliness, burnout, anxiety, etc.)
+- supportive advice for the student
+- recommended actions
+If the severity is high, Gemini must recommend seeking external help.
+
+5. Action Routing
+The backend routes the response based on severity:
+LOW
+Show general coping suggestions.
+MEDIUM
+Show coping suggestions plus burnout guidance.
+HIGH
+Show crisis resources and support contacts.
+
+6. Anonymous Peer Support Board
+After receiving the advice, the student can optionally share their vent anonymously on a public board.
+
+The board shows:
+- vent summary
+- emotional category
+- stress level
+Other students can reply with supportive messages.
+Replies must be text only.
+The AI should moderate posts and replies to filter harmful content.
+
+7. “You Are Not Alone” Feature
+The system should display statistics such as:
+“X students reported similar feelings recently.”
+This should be computed from stored vent categories.
+
+IMPLEMENTATION REQUIREMENTS
+
+Describe in detail:
+
+1. Full system architecture
+2. Backend API endpoints
+3. Request and response formats
+4. Gemini API integration workflow
+5. Database schema for SQLite
+6. Data flow for each user interaction
+7. Moderation strategy for the peer board
+8. Severity classification logic
+9. Burnout detection logic
+10. Minimal frontend UI structure
+11. Hackathon MVP scope
+
+The design must prioritize:
+- simplicity
+- reliability
+- fast implementation
+- minimal infrastructure
+
+* Guidelines
+- This file, context.org, is in the root of the project.
+- Make two directories: frontend and backend and put the respective data there.
+- There also exists an agent.org where you shall log all your progress in org-mode, not markdown.
+- In the end, make a README.org that shows all the working, and how to run.
+- Make sure the backend has venv as well as Dockerfile, and front end has atleast a Dockerfile. This is last priority, they need to work without them first.
+- You are forbidden from using any emojis.
+- Whenever you use a library, and function of a library (that is not something basic like print()), include a link to its documentation as a comment right above it.
