@@ -4,6 +4,8 @@ from pydantic import BaseModel
 from typing import List, Optional
 import database
 import gemini_service
+import csv
+import os
 
 # Initialize FastAPI app
 # https://fastapi.tiangolo.com/tutorial/first-steps/
@@ -61,6 +63,22 @@ async def assess_state(req: AssessRequest):
     result = gemini_service.final_assessment(req.vent, qa_dicts, req.reflection)
     if not result:
         raise HTTPException(status_code=500, detail="Failed to generate assessment")
+        
+    severity = result.get("severity", "").lower()
+    if severity == "high":
+        counsellors = []
+        csv_path = os.path.join(os.path.dirname(__file__), "counsellors.csv")
+        try:
+            with open(csv_path, mode='r', encoding='utf-8') as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    counsellors.append(row)
+                    if len(counsellors) >= 6:
+                        break
+        except Exception as e:
+            print("Could not read counsellors:", e)
+        
+        result["counsellors"] = counsellors
         
     # Log the category for "You Are Not Alone"
     category = result.get("emotional_category", "Unknown")

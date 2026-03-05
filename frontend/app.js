@@ -36,6 +36,8 @@ const els = {
     assessmentHeader: document.getElementById('assessmentHeader'),
     assessmentAdvice: document.getElementById('assessmentAdvice'),
     assessmentActions: document.getElementById('assessmentActions'),
+    counsellorsSection: document.getElementById('counsellorsSection'),
+    assessmentCounsellors: document.getElementById('assessmentCounsellors'),
 
     // Board
     statsText: document.getElementById('statsText'),
@@ -117,18 +119,18 @@ const app = {
         els.questionsContainer.innerHTML = '';
         state.questions.forEach((q, qIndex) => {
             const qDiv = document.createElement('div');
-            qDiv.className = 'bg-slate-50 rounded-xl p-5 border border-slate-100';
+            qDiv.className = 'bg-[#1f1f1f] rounded-xl p-5 border border-[#383838]';
 
-            let html = `<p class="font-medium text-lg text-slate-800 mb-3">${qIndex + 1}. ${q.question}</p>`;
+            let html = `<p class="font-medium text-lg text-gray-200 mb-3">${qIndex + 1}. ${q.question}</p>`;
             html += `<div class="space-y-2">`;
 
             q.options.forEach((opt, oIndex) => {
                 const id = `q${qIndex}_o${oIndex}`;
                 const name = `q${qIndex}`;
                 html += `
-                    <label for="${id}" class="flex items-center p-3 sm:p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-400 cursor-pointer transition-colors has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 has-[:checked]:ring-1 has-[:checked]:ring-blue-500">
-                        <input type="radio" id="${id}" name="${name}" value="${opt}" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300">
-                        <span class="ml-3 text-slate-700">${opt}</span>
+                    <label for="${id}" class="flex items-center p-3 sm:p-4 rounded-lg border border-[#383838] bg-[#242424] hover:border-blue-500 cursor-pointer transition-colors has-[:checked]:border-blue-500 has-[:checked]:bg-[#1f2937] has-[:checked]:ring-1 has-[:checked]:ring-blue-500">
+                        <input type="radio" id="${id}" name="${name}" value="${opt}" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-600 bg-transparent">
+                        <span class="ml-3 text-gray-300">${opt}</span>
                     </label>
                 `;
             });
@@ -194,14 +196,14 @@ const app = {
         const a = state.assessment;
 
         // 5. Action Routing based on severity
-        let headerColor = 'bg-green-50 border-green-200 text-green-800';
+        let headerColor = 'bg-[#1a2f24] border-[#224731] text-[#a7f3d0]'; // green dark mode
         let statusText = 'Low Stress Level';
 
         if (a.severity.toLowerCase() === 'medium' || a.burnout_likelihood.toLowerCase() === 'medium') {
-            headerColor = 'bg-amber-50 border-amber-200 text-amber-800';
+            headerColor = 'bg-[#3b2a16] border-[#5e3e1b] text-[#fcd34d]'; // amber dark mode
             statusText = 'Moderate Stress / Possible Burnout';
         } else if (a.severity.toLowerCase() === 'high' || a.burnout_likelihood.toLowerCase() === 'high') {
-            headerColor = 'bg-red-50 border-red-200 text-red-800';
+            headerColor = 'bg-[#3b1c1c] border-[#5e2121] text-[#fca5a5]'; // red dark mode
             statusText = 'High Stress — Please reach out for support';
         }
 
@@ -218,11 +220,30 @@ const app = {
             const li = document.createElement('li');
             li.className = 'flex items-start';
             li.innerHTML = `
-                <svg class="w-6 h-6 text-blue-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span class="text-slate-700">${action}</span>
+                <svg class="w-6 h-6 text-blue-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span class="text-gray-300"> ${action}</span>
             `;
             els.assessmentActions.appendChild(li);
         });
+
+        // Counsellors handling
+        if (a.counsellors && a.counsellors.length > 0) {
+            els.counsellorsSection.classList.remove('hidden');
+            els.assessmentCounsellors.innerHTML = '';
+            a.counsellors.forEach(c => {
+                const li = document.createElement('li');
+                li.className = 'bg-[#1f1f1f] border border-[#383838] p-4 rounded-lg';
+                li.innerHTML = `
+                    <div class="font-bold text-gray-200">${c.name}</div>
+                    <div class="text-sm text-gray-400">${c.location}</div>
+                    <div class="text-blue-400 mt-1">${c.phone}</div>
+                `;
+                els.assessmentCounsellors.appendChild(li);
+            });
+        } else {
+            if (els.counsellorsSection) els.counsellorsSection.classList.add('hidden');
+            if (els.assessmentCounsellors) els.assessmentCounsellors.innerHTML = '';
+        }
     },
 
     async postToBoard() {
@@ -289,7 +310,7 @@ const app = {
 
     renderBoardPosts(posts) {
         if (!posts || posts.length === 0) {
-            els.postsContainer.innerHTML = '<div class="text-center text-slate-500 py-10 bg-white rounded-xl border border-slate-200">No posts yet. Be the first to share.</div>';
+            els.postsContainer.innerHTML = '<div class="text-center text-gray-400 py-10 bg-[#1f1f1f] rounded-xl border border-[#383838]">No posts yet. Be the first to share.</div>';
             return;
         }
 
@@ -297,33 +318,33 @@ const app = {
         posts.forEach(p => {
             const time = new Date(p.created_at + 'Z').toLocaleString();
             let repliesHtml = p.replies.map(r => `
-                <div class="bg-indigo-50 p-3 sm:p-4 rounded-lg text-slate-700 text-sm border border-indigo-100">
+                <div class="bg-[#242424] p-3 sm:p-4 rounded-lg text-gray-300 text-sm border border-[#383838]">
                     ${r.content}
                 </div>
             `).join('');
 
-            let severityColor = 'text-green-600 bg-green-50 hover:bg-green-100 border-green-200';
-            if (p.stress_level.toLowerCase() === 'medium') severityColor = 'text-amber-600 bg-amber-50 hover:bg-amber-100 border-amber-200';
-            if (p.stress_level.toLowerCase() === 'high') severityColor = 'text-red-600 bg-red-50 hover:bg-red-100 border-red-200';
+            let severityColor = 'text-[#a7f3d0] bg-[#1a2f24] hover:bg-[#224731] border-[#224731]';
+            if (p.stress_level.toLowerCase() === 'medium') severityColor = 'text-[#fcd34d] bg-[#3b2a16] hover:bg-[#5e3e1b] border-[#5e3e1b]';
+            if (p.stress_level.toLowerCase() === 'high') severityColor = 'text-[#fca5a5] bg-[#3b1c1c] hover:bg-[#5e2121] border-[#5e2121]';
 
             const postDiv = document.createElement('div');
-            postDiv.className = 'bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md';
+            postDiv.className = 'bg-[#1f1f1f] border border-[#383838] rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md';
             postDiv.innerHTML = `
                 <div class="p-5 sm:p-6 pb-4">
                     <div class="flex flex-wrap gap-2 mb-3">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${severityColor} border transition-colors">${p.category}</span>
                     </div>
-                    <p class="text-slate-800 text-lg leading-snug mb-2 font-medium">"${p.summary}"</p>
-                    <p class="text-xs text-slate-400">${time}</p>
+                    <p class="text-gray-200 text-lg leading-snug mb-2 font-medium">"${p.summary}"</p>
+                    <p class="text-xs text-gray-500">${time}</p>
                 </div>
                 
-                <div class="bg-slate-50 border-t border-slate-100 p-5 sm:p-6">
+                <div class="bg-[#2a2a2a] border-t border-[#383838] p-5 sm:p-6">
                     <div class="space-y-3 mb-4">
                         ${repliesHtml}
                     </div>
                     <div class="flex gap-2 relative">
-                        <input type="text" id="replyInput_${p.id}" class="w-full text-sm p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Offer support...">
-                        <button onclick="app.postReply(${p.id})" class="absolute right-1 top-1 bottom-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 rounded-md transition-colors shadow-sm text-sm">Reply</button>
+                        <input type="text" id="replyInput_${p.id}" class="w-full text-sm p-3 border border-[#383838] bg-[#1f1f1f] text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Offer support...">
+                        <button onclick="app.postReply(${p.id})" class="absolute right-1 top-1 bottom-1 bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 rounded-md transition-colors shadow-sm text-sm">Reply</button>
                     </div>
                 </div>
             `;

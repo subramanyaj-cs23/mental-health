@@ -1,132 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mental Balance Micro-Support</title>
-    <!-- https://tailwindcss.com/docs/installation/play-cdn -->
+    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Iosevka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Iosevka:wght@400;500;600;700&display=swap');
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc; /* Tailwind slate-50 */
+            font-family: 'Iosevka', monospace;
+            background-color: #181818;
+            color: #e5e5e5;
         }
+
         .view-section {
             display: none;
             opacity: 0;
             transition: opacity 0.3s ease-in-out;
         }
+
         .view-section.active {
             display: block;
             opacity: 1;
         }
-        
+
         /* Loading Spinner */
         .spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
+            border: 4px solid rgba(255, 255, 255, 0.1);
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            border-left-color: #3b82f6; /* Tailwind blue-500 */
+            border-left-color: #3b82f6;
             animation: spin 1s linear infinite;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Overrides for specific elements in dark mode */
+        .card {
+            background-color: #242424;
+            border-color: #383838;
+        }
+
+        .input-bg {
+            background-color: #1f1f1f;
+            color: #e5e5e5;
+            border-color: #383838;
+        }
+
+        .input-bg:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
     </style>
 </head>
-<body class="text-slate-800">
+
+<body class="text-gray-200">
 
     <!-- Loading Overlay -->
-    <div id="loadingOverlay" class="fixed inset-0 bg-white/80 z-50 flex flex-col items-center justify-center hidden">
+    <div id="loadingOverlay"
+        class="fixed inset-0 bg-[#181818]/90 z-50 flex flex-col items-center justify-center hidden">
         <div class="spinner mb-4"></div>
-        <p class="text-slate-600 font-medium">Processing...</p>
+        <p class="text-gray-300 font-medium">Processing...</p>
     </div>
 
     <!-- Main Container -->
     <main class="max-w-3xl mx-auto p-4 sm:p-6 lg:p-8 min-h-screen flex flex-col justify-center">
-        
+
         <!-- Header -->
         <header class="mb-8 text-center hidden" id="mainHeader">
-            <h1 class="text-3xl font-bold text-slate-800 tracking-tight">How are you feeling?</h1>
-            <p class="text-slate-500 mt-2">A safe space to share and reflect.</p>
+            <h1 class="text-3xl font-bold text-gray-100 tracking-tight">How are you feeling?</h1>
+            <p class="text-gray-400 mt-2">A safe space to share and reflect.</p>
         </header>
 
         <!-- 1. Vent Submission View -->
-        <section id="ventView" class="view-section active bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-            <h2 class="text-2xl font-bold mb-4">Let it out. We're here to listen.</h2>
-            <p class="text-slate-600 mb-6">Describe how you feel right now. Write freely—this is completely anonymous.</p>
-            <textarea id="ventText" class="w-full h-40 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow resize-y" placeholder="I feel overwhelmed with exams and haven't slept properly in days..."></textarea>
+        <section id="ventView" class="view-section active card rounded-2xl shadow-sm border p-6 md:p-8">
+            <h2 class="text-2xl font-bold mb-4 text-gray-100">Let it out. We're here to listen.</h2>
+            <p class="text-gray-400 mb-6">Describe how you feel right now. Write freely—this is completely anonymous.
+            </p>
+            <textarea id="ventText" class="w-full h-40 p-4 input-bg border rounded-xl transition-shadow resize-y"
+                placeholder="I feel overwhelmed with exams and haven't slept properly in days..."></textarea>
             <div class="mt-6 flex justify-between items-center">
-                <button onclick="app.showBoard()" class="text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors">View Community Board</button>
-                <button id="submitVentBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm">Reflect</button>
+                <button onclick="app.showBoard()"
+                    class="text-blue-400 hover:text-blue-300 font-medium text-sm transition-colors">View Community
+                    Board</button>
+                <button id="submitVentBtn"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm">Reflect</button>
             </div>
         </section>
 
         <!-- 2. Question Interface View -->
-        <section id="questionsView" class="view-section bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-            <h2 class="text-2xl font-bold mb-2">Let's reflect on that.</h2>
-            <p class="text-slate-500 mb-8">Please choose the option that resonates most with how you feel.</p>
-            
+        <section id="questionsView" class="view-section card rounded-2xl shadow-sm border p-6 md:p-8">
+            <h2 class="text-2xl font-bold mb-2 text-gray-100">Let's reflect on that.</h2>
+            <p class="text-gray-400 mb-8">Please choose the option that resonates most with how you feel.</p>
+
             <div id="questionsContainer" class="space-y-8">
                 <!-- Questions injected here by JS -->
             </div>
-            
-            <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end">
-                <button id="submitAnswersBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm opacity-50 cursor-not-allowed" disabled>Continue</button>
+
+            <div class="mt-8 pt-6 border-t border-[#383838] flex justify-end">
+                <button id="submitAnswersBtn"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm opacity-50 cursor-not-allowed"
+                    disabled>Continue</button>
             </div>
         </section>
 
         <!-- 3. Follow-Up Reflection View -->
-        <section id="reflectionView" class="view-section bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-            <h2 class="text-2xl font-bold mb-4">One last question.</h2>
-            <p class="text-slate-600 font-medium text-lg mb-6">What do you think is the main reason you are feeling this way?</p>
-            <textarea id="reflectionText" class="w-full h-32 p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow resize-none" placeholder="I think it's mostly because..."></textarea>
-            
+        <section id="reflectionView" class="view-section card rounded-2xl shadow-sm border p-6 md:p-8">
+            <h2 class="text-2xl font-bold mb-4 text-gray-100">One last question.</h2>
+            <p class="text-gray-300 font-medium text-lg mb-6">What do you think is the main reason you are feeling this
+                way?</p>
+            <textarea id="reflectionText"
+                class="w-full h-32 p-4 input-bg border rounded-xl transition-shadow resize-none"
+                placeholder="I think it's mostly because..."></textarea>
+
             <div class="mt-8 flex justify-end">
-                <button id="submitReflectionBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm">Complete Reflection</button>
+                <button id="submitReflectionBtn"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-sm">Complete
+                    Reflection</button>
             </div>
         </section>
 
         <!-- 4. Final Assessment / Action View -->
-        <section id="assessmentView" class="view-section bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+        <section id="assessmentView" class="view-section card rounded-2xl shadow-sm border p-6 md:p-8">
             <div id="assessmentHeader" class="rounded-xl p-6 mb-8 text-center border">
                 <!-- Injected via JS based on severity -->
             </div>
-            
-            <h3 class="font-bold text-xl mb-3 text-slate-800">Supportive Guidance</h3>
-            <p id="assessmentAdvice" class="text-slate-700 text-lg leading-relaxed mb-8 bg-slate-50 p-6 rounded-xl border border-slate-100"></p>
-            
-            <h3 class="font-bold text-xl mb-3 text-slate-800">Recommended Steps</h3>
-            <ul id="assessmentActions" class="space-y-3 mb-10">
+
+            <h3 class="font-bold text-xl mb-3 text-gray-200">Supportive Guidance</h3>
+            <p id="assessmentAdvice"
+                class="text-gray-300 text-lg leading-relaxed mb-8 bg-[#1f1f1f] border-[#383838] p-6 rounded-xl border">
+            </p>
+
+            <h3 class="font-bold text-xl mb-3 text-gray-200">Recommended Steps</h3>
+            <ul id="assessmentActions" class="space-y-3 mb-6">
                 <!-- Actions injected via JS -->
             </ul>
-            
-            <div class="border-t border-slate-100 pt-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
-                <div class="text-sm text-slate-500 text-center sm:text-left">
+
+            <div id="counsellorsSection" class="hidden mb-10">
+                <h3 class="font-bold text-xl mb-3 text-red-400">Recommended Counsellors</h3>
+                <ul id="assessmentCounsellors" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Counsellors injected via JS -->
+                </ul>
+            </div>
+
+            <div class="border-t border-[#383838] pt-8 flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <div class="text-sm text-gray-400 text-center sm:text-left">
                     <p>Remember, this is not a medical diagnosis.</p>
                 </div>
                 <div class="flex gap-4">
-                    <button onclick="app.postToBoard()" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 font-semibold py-2.5 px-6 rounded-xl transition-colors text-sm">Share Anonymously</button>
-                    <button onclick="app.resetFlow()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-xl transition-colors shadow-sm text-sm">Start Over</button>
+                    <button onclick="app.postToBoard()"
+                        class="bg-gray-700 text-gray-200 hover:bg-gray-600 border border-gray-500 font-semibold py-2.5 px-6 rounded-xl transition-colors text-sm">Share
+                        Anonymously</button>
+                    <button onclick="app.resetFlow()"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-xl transition-colors shadow-sm text-sm">Start
+                        Over</button>
                 </div>
             </div>
         </section>
 
         <!-- 5. Peer Support Board View -->
-        <section id="boardView" class="view-section bg-white rounded-2xl shadow-sm border border-slate-200 p-0 overflow-hidden">
-            <div class="bg-slate-800 text-white p-6 md:p-8 text-center relative">
-                <button onclick="app.resetFlow()" class="absolute left-6 top-6 text-slate-300 hover:text-white transition-colors text-sm font-medium">&larr; Back</button>
+        <section id="boardView" class="view-section card rounded-2xl shadow-sm border p-0 overflow-hidden">
+            <div class="bg-[#1f1f1f] border-b border-[#383838] text-gray-200 p-6 md:p-8 text-center relative">
+                <button onclick="app.resetFlow()"
+                    class="absolute left-6 top-6 text-gray-400 hover:text-white transition-colors text-sm font-medium">&larr;
+                    Back</button>
                 <h2 class="text-3xl font-bold mb-2 pt-8 sm:pt-0">Community Board</h2>
-                <p class="text-slate-300">A safe space to support each other anonymously.</p>
+                <p class="text-gray-400">A safe space to support each other anonymously.</p>
             </div>
-            
+
             <!-- You Are Not Alone Stats -->
-            <div class="bg-blue-50 border-b border-blue-100 p-4 md:p-6 text-center">
-                <h3 class="text-blue-800 font-semibold text-lg mb-2">You Are Not Alone</h3>
-                <p id="statsText" class="text-blue-600">Loading community stats...</p>
+            <div class="bg-[#242424] border-b border-[#383838] p-4 md:p-6 text-center">
+                <h3 class="text-blue-400 font-semibold text-lg mb-2">You Are Not Alone</h3>
+                <p id="statsText" class="text-blue-300">Loading community stats...</p>
             </div>
-            
-            <div class="p-4 md:p-8 bg-slate-50 min-h-[400px]">
+
+            <div class="p-4 md:p-8 bg-[#181818] min-h-[400px]">
                 <div id="postsContainer" class="space-y-6">
                     <!-- Posts injected via JS -->
                 </div>
@@ -137,4 +198,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>
